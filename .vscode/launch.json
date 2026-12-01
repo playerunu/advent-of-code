@@ -9,14 +9,13 @@
             "type": "node",
             "request": "launch",
             "args": [
-                "${relativeFile}"
+                "${file}"
             ],
             "runtimeArgs": [
                 "-r",
                 "ts-node/register"
             ],
-            "cwd": "${workspaceRoot}",
-            "protocol": "inspector",
+            "cwd": "${fileDirname}",
             "internalConsoleOptions": "openOnSessionStart"
         }
     ]
