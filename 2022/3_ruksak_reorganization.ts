@@ -1,11 +1,11 @@
-const input = `vJrwpWtwJgWrhcsFMMfFFhFp
+const inputDay3 = `vJrwpWtwJgWrhcsFMMfFFhFp
 jqHRNqRjqzjGDLGLrsFMfFZSrLrFZsSL
 PmmdzqPrVvPwwTWBwg
 wMqvLMZHhHMvwLHjbvcjnnSBnvTQFn
 ttgJtRGJQctTZtZT
 CrZsJsPPZsGzwwsLwLmpwMDw`;
 
-const lines = input.split('\n');
+const linesDay3 = inputDay1.split('\n');
 let total = 0;
 
 for (let line of lines) {

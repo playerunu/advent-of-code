@@ -1,4 +1,4 @@
-const input = `9195
+const inputDay1 = `9195
 5496
 2732
 8364
@@ -2270,7 +2270,7 @@ const input = `9195
 2464
 `;
 
-const calories = input.split("\n");
+const calories = inputDay1.split("\n");
 
 const elves: number[] = [];
 

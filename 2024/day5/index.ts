@@ -20,7 +20,7 @@ namespace day5 {
                 if (!orderingRules.has(higher)) {
                     orderingRules.set(higher, new Set<number>());
                 }
-                orderingRules.get(higher).add(lower);
+                orderingRules.get(higher)?.add(lower);
             } else {
                 const updates = line.split(',').map(Number);
                 const updateIndices = new Map<number, number>();
@@ -30,7 +30,7 @@ namespace day5 {
                 for (const [key, predecesors] of orderingRules.entries()) {
                     if (updateIndices.has(key)) {
                         for (let predecesor of predecesors) {
-                            if (updateIndices.has(predecesor) && updateIndices.get(key) < updateIndices.get(predecesor) ) {
+                            if (updateIndices.has(predecesor) && updateIndices.get(key)! < updateIndices.get(predecesor)! ) {
                                 isCorrectOrder = false;
                                 break;
                             }
@@ -66,7 +66,7 @@ namespace day5 {
                 if (!orderingRules.has(higher)) {
                     orderingRules.set(higher, new Set<number>());
                 }
-                orderingRules.get(higher).add(lower);
+                orderingRules.get(higher)?.add(lower);
             } else {
                 let updates = line.split(',').map(Number);
 
@@ -78,7 +78,7 @@ namespace day5 {
                         const a = updates[index];
                         const b = updates[index + 1];
                         //console.log(a,b);
-                        if (orderingRules.has(a) && orderingRules.get(a).has(b)) {
+                        if (orderingRules.has(a) && orderingRules.get(a)?.has(b)) {
                             updates[index + 1] = a;
                             updates[index] = b;
                             hasChanges = true;

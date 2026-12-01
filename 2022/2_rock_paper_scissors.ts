@@ -1,4 +1,4 @@
-const input = `C Y
+const inputDay2 = `C Y
 C Y
 B Y
 A Z
@@ -2563,7 +2563,7 @@ let totalScore = 0;
 // B X
 // C Z`;
 
-const lines = input.split(`\n`);
+const lines = inputDay1.split(`\n`);
 lines.forEach((line) => {
   let score = 0;
   const moves = line.split(' ');
