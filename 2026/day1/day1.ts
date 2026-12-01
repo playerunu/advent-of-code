@@ -13,7 +13,8 @@ namespace day5 {
         }
         const sortedUniqueIds = 
             Array.from(idsMap.keys())
-            .sort((idA, idB) => idsMap.get(idB)! - idsMap.get(idA)!);
+            // Part 2 is only to reversing the sort condition
+            .sort((idA, idB) => idsMap.get(idA)! - idsMap.get(idB)!);
 
         const first = sortedUniqueIds[0]!;
         const second = sortedUniqueIds[1]!;
