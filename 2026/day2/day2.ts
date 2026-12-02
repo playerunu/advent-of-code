@@ -9,6 +9,7 @@ const colorMap: Record<string, number> = {
     'v': 6,
 } as const;
 
+
 const part1 = () => {
     const content = fs.readFileSync("input1.txt", "utf-8");
 
@@ -35,7 +36,34 @@ const part1 = () => {
 
 const part2 = () => {
     const content = fs.readFileSync("input2.txt", "utf-8");
+
+    const freqMap = new Map<string, number>();
+    for (let index = 0; index < content.length; index += 1) {
+        const color = content[index];
+        const count = freqMap.get(color) ?? 0;
+
+        freqMap.set(color, count + 1);
+    }
+
+    const colors = ['r', 'v', 'b', 'g', 'y', 'o'];
+    let currentColor = 'r';
+    let total = freqMap.has(currentColor) ? 6 : 0;
+
+    for (let color of colors) {
+        const count = freqMap.get(color) ?? 0;
+        if (count !== 0) {
+            const currentPos = colorMap[currentColor];
+            const newPos = colorMap[color];
+            // From the currentColor to the new color
+            total += (newPos - currentPos + 6) % 6;
+            // Multiple cycles from the same color
+            total += (count - 1) * 6;
+
+            currentColor = color;
+        }
+    }
+    console.log(total);
 }
 
-part1();
-//part2();
+//part1();
+part2();
