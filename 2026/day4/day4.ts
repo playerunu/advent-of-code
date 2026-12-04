@@ -62,7 +62,34 @@ const part1 = () => {
 }
 
 const part2 = () => {
+    const content = fs.readFileSync("input2.txt", "utf-8");
+    const line: string = content.trim().split('\n').join('');
+    let total = 0;
+
+    for (let size = 1; size <= line.length; size++) {
+      let instruction: string | undefined = line.slice(0, size);
+      let pos = size;
+      let isValid = true;
+
+      while (pos < line.length) {
+        let part = line.slice(pos, pos + size);
+        try {
+          instruction = checkAndUpdate(instruction!, part);
+        } catch {
+          isValid = false;
+          break;
+        }
+        pos += size;
+      }
+
+      if (isValid) {
+        total += instruction!.length;
+        break;
+      }
+    }
+
+    console.log(total);
 }
 
-part1();
+// part1();
 part2();
