@@ -89,7 +89,6 @@ const parseButtons = (buttonsStr: string[]) : Button[] => {
 };
 
 const parseSequence = (buttons: Button[]): number => {
-    console.log(buttons.length);
     let result = 0;
 
     for (let button of buttons) {
@@ -153,12 +152,40 @@ const part1 = () => {
     };
 
     back(0);
-    console.log(total);
 }
 
 const part2 = () => {
     const content = fs.readFileSync("input2.txt", "utf-8");
+    const line: string = content.trim().split('\n').join('');
+    const buttonsStr = [
+        ...line.matchAll(BUTTONS_REGEX)]
+        // result[0] is the full match, including [], result[1] is what is inside
+        .map((result) => result[1]);
+    
+    const buttons = parseButtons(buttonsStr);
+    let total = 0;
+    const sequence: Button[] = [];
+    const uniques = new Set<number>();
+    
+    const back = () => {
+        const result = parseSequence(sequence);
+        if (result <= 9999) {
+            if (!uniques.has(result)) {
+                uniques.add(result);
+                total += result;
+
+                 for (let i = 0; i < buttons.length; i++) {
+                   sequence.push(buttons[i]);
+                   back();
+                   sequence.pop();
+                 }
+            }
+        }
+    };
+
+    back();
+    console.log(total);
 }
 
-part1();
+//part1();
 part2();
